@@ -5,10 +5,14 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import icon from 'astro-icon';
 import tailwindcss from '@tailwindcss/vite';
+import cloudflare from '@astrojs/cloudflare'; 
 
 export default defineConfig({
   // Критично: укажи домен для SEO, sitemap, canonical URLs
   site: process.env.SITE_URL || 'https://leteem.com',
+
+  // ✅ Используем адаптер CloudFlare Pages
+  adapter: cloudflare(),
 
   // Для CloudFlare Pages используем статический вывод (без adapter)
   output: 'static',
